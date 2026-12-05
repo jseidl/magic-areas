@@ -529,6 +529,14 @@ class MagicArea:
                 if event_data["changes"]["area_id"] == self.id:
                     return True
 
+            # Only area moves and enable/disable change which entities belong
+            # to this area. Other device updates (name, firmware, via_device,
+            # connections...) must not trigger a reload.
+            if action == "update" and not (
+                {"area_id", "disabled_by"} & set(event_data.get("changes", {}))
+            ):
+                return False
+
             # Was from our area?
             if event_data["device_id"] in self._area_devices:
                 return True
