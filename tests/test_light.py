@@ -11,7 +11,13 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from homeassistant.components.binary_sensor import DOMAIN as BINARY_SENSOR_DOMAIN
 from homeassistant.components.light.const import DOMAIN as LIGHT_DOMAIN
 from homeassistant.components.switch.const import DOMAIN as SWITCH_DOMAIN
-from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_ON, STATE_OFF, STATE_ON
+from homeassistant.const import (
+    ATTR_ENTITY_ID,
+    SERVICE_TURN_OFF,
+    SERVICE_TURN_ON,
+    STATE_OFF,
+    STATE_ON,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.dispatcher import DATA_DISPATCHER
 
@@ -205,3 +211,69 @@ async def test_light_group_releases_listeners_on_reload(
         await hass.async_block_till_done()
 
         assert subscriber_count() == subscribers_before
+
+
+async def test_light_group_control_resets_when_area_clears_with_light_control_off(
+    hass: HomeAssistant,
+    entities_light_one: list[MockLight],
+    entities_binary_sensor_motion_one: list[MockBinarySensor],
+    _setup_integration_light_groups,
+) -> None:
+    """Test that an area clearing releases a manual override even while light control is off.
+
+    A common "away" routine turns light control off, then turns the lights off.
+    The area is still occupied at that moment, so the group records a manual
+    override and stops controlling. If the area then clears while light control
+    is still off, the override must be released anyway: otherwise, once light
+    control is back on, the next arrival does not turn the lights on.
+    """
+
+    mock_light_entity_id = entities_light_one[0].entity_id
+    mock_motion_sensor_entity_id = entities_binary_sensor_motion_one[0].entity_id
+    light_group_entity_id = (
+        f"{LIGHT_DOMAIN}.magic_areas_light_groups_{DEFAULT_MOCK_AREA}_overhead_lights"
+    )
+    light_control_entity_id = (
+        f"{SWITCH_DOMAIN}.magic_areas_light_groups_{DEFAULT_MOCK_AREA}_light_control"
+    )
+    area_sensor_entity_id = f"{BINARY_SENSOR_DOMAIN}.magic_areas_presence_tracking_{DEFAULT_MOCK_AREA}_area_state"
+
+    async def set_light_control(state: str) -> None:
+        await hass.services.async_call(
+            SWITCH_DOMAIN,
+            SERVICE_TURN_ON if state == STATE_ON else SERVICE_TURN_OFF,
+            {ATTR_ENTITY_ID: light_control_entity_id},
+        )
+        await hass.async_block_till_done()
+        assert_state(hass.states.get(light_control_entity_id), state)
+
+    async def set_motion(state: str) -> None:
+        hass.states.async_set(mock_motion_sensor_entity_id, state)
+        await hass.async_block_till_done()
+
+    # Occupied with light control on: the group turns the light on
+    await set_light_control(STATE_ON)
+    await set_motion(STATE_ON)
+    await asyncio.sleep(1)
+    assert_state(hass.states.get(light_group_entity_id), STATE_ON)
+
+    # Away routine: light control off, then the light off while still occupied
+    await set_light_control(STATE_OFF)
+    await hass.services.async_call(
+        LIGHT_DOMAIN, SERVICE_TURN_OFF, {ATTR_ENTITY_ID: mock_light_entity_id}
+    )
+    await hass.async_block_till_done()
+    assert hass.states.get(light_group_entity_id).attributes["controlling"] is False
+
+    # The area clears while light control is still off: the override is released
+    await set_motion(STATE_OFF)
+    await asyncio.sleep(1)
+    await hass.async_block_till_done()
+    assert_state(hass.states.get(area_sensor_entity_id), STATE_OFF)
+    assert hass.states.get(light_group_entity_id).attributes["controlling"] is True
+
+    # Back home: light control on, then the area is occupied again
+    await set_light_control(STATE_ON)
+    await set_motion(STATE_ON)
+    await asyncio.sleep(1)
+    assert_state(hass.states.get(light_group_entity_id), STATE_ON)
