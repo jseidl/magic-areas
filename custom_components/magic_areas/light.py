@@ -284,6 +284,12 @@ class AreaLightGroup(MagicLightGroup):
         automatic_control = self.is_control_enabled()
 
         if not automatic_control:
+            # Releasing a manual override is bookkeeping, not control: do it even
+            # while light control is off, or an override recorded then (e.g. lights
+            # turned off by an "away" routine) outlives the area clearing.
+            new_states, _lost_states = states_tuple
+            if AreaStates.CLEAR in new_states:
+                self.reset_control()
             self.logger.debug(
                 "%s: Automatic control for light group is disabled, skipping...",
                 self.name,
