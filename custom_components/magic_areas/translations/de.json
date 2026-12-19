@@ -20,29 +20,29 @@
         "step": {
             "select_features": {
                 "title": "Funktionen auswählen",
-                "description": "Funktionen auswählen, die für diesen Bereich aktiviert werden sollen. Sofern Einstellungen für diese Funktion vorhanden sind, wird ein weiterer Menüeintrag zum Konfigurieren der Funktion angezeigt.",
+                "description": "Funktionen auswählen, die für diesen Bereich aktiviert werden sollen. Sofern Konfigurationsoptionen für diese Funktion vorhanden sind, wird ein weiterer Menüeintrag zum Konfigurieren der Funktion angezeigt.",
                 "data": {
                     "fan_groups": "Lüftergruppen",
                     "climate_control": "Klimasteuerung",
-                    "media_player_groups": "Media Player Gruppen",
+                    "media_player_groups": "Erstellen von Media Player Gruppen",
                     "light_groups": "Lichtgruppen",
-                    "cover_groups": "Abdeckungsgruppen",
-                    "area_aware_media_player": "Bereichsabhängiger Media Player",
-                    "aggregates": "Aggregierte Sensoren",
-                    "health": "Umweltsensoren",
-                    "presence_hold": "Anwesenheitshalteschalter",
+                    "cover_groups": "Erstellen von Abdeckungsgruppen",
+                    "area_aware_media_player": "Erstellen eines bereichsabhängigen Media Players",
+                    "aggregates": "Erstellen von aggregierten Sensoren",
+                    "health": "Erstellen von Umweltsensoren",
+                    "presence_hold": "Erstellen eines Anwesenheitshalteschalters",
                     "ble_trackers": "BLE-Tracker-Überwachung",
                     "wasp_in_a_box": "Wasp in a Box"
                 }
             },
             "show_menu": {
-                "title": "Magic Areas Optionen",
-                "description": "Magic Areas führt standardmäßig eine einfache Anwesenheitserkennung durch. Das volle Potential von Magic Areas wird erst durch Verwendung der erweiterten Statusverfolgung und Anpassung der Anwesenheitsverfolgung freigeschaltet! Die Einstellungen werden erst durch `Speichern und beenden` gespeichert.",
+                "title": "Optionen für magische Bereiche",
+                "description": "Magic Areas führt standardmäßig eine einfache Anwesenheitserkennung durch. Erst durch Verwendung der erweiterten Statusverfolgung und Anpassung der Anwesenheitsverfolgung wird das volle Potential von Magic Areas freigeschaltet! Die Einstellungen werden erst durch „Speichern und beenden“ gespeichert.",
                 "menu_options": {
-                    "area_config": "Allgemeine Bereichsoptionen",
+                    "area_config": "Grundlegende Bereichsoptionen",
                     "secondary_states": "Erweiterte Statusverfolgung",
-                    "presence_tracking": "Anwesenheitsverfolgung",
-                    "select_features": "Funktionen auswählen",
+                    "presence_tracking": "Optionen zur Anwesenheitsverfolgung",
+                    "select_features": "Funktionsauswahl",
                     "finish": "Speichern und beenden",
                     "feature_conf_health": "Umweltsensoren konfigurieren",
                     "feature_conf_fan_groups": "Lüftergruppen konfigurieren",
@@ -57,14 +57,14 @@
             },
             "feature_conf_health": {
                 "title": "Umweltsensor",
-                "description": "Mehrere Geräteklassen vom Typ `Binärsensor` auswählen, die von diesem Umweltsensor verfolgt werden und in Automatisierungen verwendet werden können.",
+                "description": "Mehrere Geräteklassen vom Typ „Binärsensor“ auswählen, die von diesem Umweltsensor verfolgt werden und in Automatisierungen verwendet werden können.",
                 "data": {
                     "health_binary_sensor_device_classes": "Zu verfolgende Geräteklassen"
                 }
             },
             "feature_conf_light_groups": {
                 "title": "Lichtgruppen",
-                "description": "Magic Areas erstellt diese 4 (plus 1 globale) [Lichtgruppen](https://github.com/jseidl/hass-magic_areas/wiki/Light-Groups) (wenn ihnen Lichter zugewiesen werden). Dies sind standardmäßig einfache Lichtgruppen, die jedoch automatisch gesteuert werden können, wenn sie Bereichszuständen zugewiesen sind und der Lichtsteuerungsschalter eingeschaltet wird (wird mit Aktivieren dieser Funktion erstellt). Alle Lichter werden ausgeschaltet, wenn ein Bereich freigegeben wird. Zusätzliche Zustände können durch Konfigurieren von `Erweiterte Statusverfolgung` freigeschaltet werden.",
+                "description": "Magic Areas erstellt diese vier (plus eine globale) [Lichtgruppen](https://github.com/jseidl/hass-magic_areas/wiki/Light-Groups) (wenn ihnen Lichter zugewiesen werden). Dies sind standardmäßig einfache Lichtgruppen, die jedoch automatisch gesteuert werden können, wenn sie Bereichszuständen zugewiesen sind und der Lichtsteuerungsschalter eingeschaltet wird (wird mit Aktivieren dieser Funktion erstellt). Alle Lichter werden ausgeschaltet, wenn ein Bereich freigegeben wird. Zusätzliche Zustände können durch Konfigurieren von „Erweiterte Statusverfolgung“ freigeschaltet werden.",
                 "data": {
                     "overhead_lights": "Deckenleuchten",
                     "overhead_lights_states": "In welchen Zuständen sollen Deckenleuchten eingeschaltet werden",
@@ -80,18 +80,18 @@
                     "task_lights_act_on": "Wann sollen die Arbeitslichter gesteuert werden?"
                 },
                 "data_description": {
-                    "overhead_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand `erweitert` ausgewählt werden.",
+                    "overhead_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand „erweitert“ ausgewählt werden.",
                     "overhead_lights_act_on": "Soll diese Lichtgruppe nur beim ersten Betreten eines Bereichs, nur bei Zustandsänderungen des Bereichs oder bei beidem gesteuert werden.",
-                    "sleep_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand `erweitert` ausgewählt werden.",
+                    "sleep_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand „erweitert“ ausgewählt werden.",
                     "sleep_lights_act_on": "Soll diese Lichtgruppe nur beim ersten Betreten eines Bereichs, nur bei Zustandsänderungen des Bereichs oder bei beidem gesteuert werden.",
-                    "accent_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand `erweitert` ausgewählt werden.",
+                    "accent_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand „erweitert“ ausgewählt werden.",
                     "accent_lights_act_on": "Soll diese Lichtgruppe nur beim ersten Betreten eines Bereichs, nur bei Zustandsänderungen des Bereichs oder bei beidem gesteuert werden.",
-                    "task_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand `erweitert` ausgewählt werden.",
+                    "task_lights_states": "Konfigurieren Sie, welche Bereichszustände diese Lichtgruppe auslösen. Lichtgruppen werden eingeschaltet, während sich der Bereich in diesem Zustand befindet, und ausgeschaltet, wenn der Bereich diese Zustände verliert. Wenn das Licht nach einer längeren Zeitspanne eingeschaltet bleiben soll, muss auch der Zustand „erweitert“ ausgewählt werden.",
                     "task_lights_act_on": "Soll diese Lichtgruppe nur beim ersten Betreten eines Bereichs, nur bei Zustandsänderungen des Bereichs oder bei beidem gesteuert werden."
                 }
             },
             "feature_conf_presence_hold": {
-                "title": "Anwesenheitshalteschalter",
+                "title": "Funktion: Anwesenheitshalteschalter",
                 "description": "Erstellt einen Schalter, der einen Bereich als belegt markiert hält (während der Schalter eingeschaltet ist). Wenn der Schalter häufig eingeschaltet bleibt, kann ein Timeout definiert werden, nach dessen Ablauf der Schalter automatisch ausgeschaltet wird.",
                 "data": {
                     "presence_hold_timeout": "Zeit, nach der der Schalter automatisch ausgeschaltet wird. (0 = Timeout deaktiviert)."
@@ -99,18 +99,18 @@
             },
             "feature_conf_area_aware_media_player": {
                 "title": "Funktion: Bereichsabhängiger Media Player",
-                "description": "Erstellt einen Media Player, der Wiedergabeaufrufe nur an Media Player in besetzten Bereichen weiterleitet. Dies ist nützlich, wenn TTS-Benachrichtigungen nur in belegten Bereichen abgespielt werden sollen. Diese Funktion verfügt über Konfigurationsoptionen in jedem Bereich. Achtung: der Media Player wird nur erstellt, wenn ein `globaler` Metabereich eingerichtet wurde.",
+                "description": "Erstellt einen Media Player, der Wiedergabeaufrufe nur an Media Player in besetzten Bereichen weiterleitet. Dies ist nützlich, wenn TTS-Benachrichtigungen nur in belegten Bereichen abgespielt werden sollen. Diese Funktion verfügt über Konfigurationsoptionen in jedem Bereich. Achtung: der Media Player wird nur erstellt, wenn ein „globaler“ Metabereich eingerichtet wurde.",
                 "data": {
                     "notification_devices": "Für die Übertragung verwendete Media Player",
                     "notification_states": "Benachrichtigungen nur in diesen Zuständen abspielen"
                 },
                 "data_description": {
-                    "notification_states": "Benachrichtigungen werden nur abgespielt, wenn sich ein Bereich in einem dieser Zustände befindet. Die Verwendung von `Erweitert` stellt sicher, dass in Bereichen, die gerade erst passiert wurden, keine Benachrichtungen abgespielt werden."
+                    "notification_states": "Benachrichtigungen werden nur abgespielt, wenn sich ein Bereich in einem dieser Zustände befindet. Die Verwendung von „Erweitert“ stellt sicher, dass Bereiche, die gerade erst passiert wurden, keine Benachrichtungen abgespielt werden."
                 }
             },
             "feature_conf_aggregates": {
                 "title": "Funktion: Aggregierte Sensoren",
-                "description": "Wenn mehrere `Sensoren` (oder `binäre Sensoren`) desselben Typs existieren, kann Magic Areas diese zu einer Einheit zusammenfassen, so dass Durchschnittswerte (oder Summen) von Sensoren oder der kombinierte Zustand von binären Sensoren berechnet wird. Dies ist auch dann nützlich, wenn derzeit nur ein Sensor jeder Art existiert, da der Aggregatssensor in Automatisierungen verwendet und in Zukunft erweitert werden kann, ohne Automatisierungen neu erstellen/anpassen zu müssen.",
+                "description": "Wenn mehrere „Sensoren“ (oder „binäre Sensoren“) desselben Typs existieren, können Magic Areas diese zu einer einzigen Einheit zusammenfassen, so dass Durchschnittswerte (oder Summen) von Sensoren oder der kombinierte Zustand von binären Sensoren berechnet wird. Dies ist auch dann nützlich, wenn derzeit nur ein Sensor jeder Art existiert, da der Aggregatssensor in Automatisierungen verwendet und in Zukunft erweitert werden kann, ohne Automatisierungen neu erstellen/anpassen zu müssen.",
                 "data": {
                     "aggregates_min_entities": "Mindestanzahl von Entitäten derselben Geräteklasse, die zum Erstellen von Aggregatsensoren erforderlich ist.",
                     "aggregates_binary_sensor_device_classes": "Zu aggregierende Geräteklassen für binäre Sensoren.",
@@ -119,48 +119,48 @@
                     "aggregates_illuminance_threshold_hysteresis": "Hysterese für Beleuchtungsstärkeschwellensensor"
                 },
                 "data_description": {
-                    "aggregates_illuminance_threshold": "Magic Areas erstellt einen binären `Licht` Sensor, der erkennt, wenn die Gesamtbeleuchtungsstärke des Bereichs diesen Schwellenwert überschreitet. Erfordert, dass die Geräteklasse `Beleuchtungsstärke` für den aggregierten Sensor ausgewählt ist. Zum Deaktivieren auf 0 setzen.",
-                    "aggregates_illuminance_threshold_hysteresis": "[Hysterese](https://www.home-assistant.io/integrations/threshold/#hysteresis) definiert, wie empfindlich der Sensor auf Änderungen reagiert. Ein Wert von 0 bewirkt, dass der Sensorzustand jedes Mal umschaltet, wenn die Beleuchtungsstärke den festgelegten Schwellenwert überschreitet. Positive Werte bedeuten, dass der Sensor nur dann den Zustand ändert, wenn der Schwellenwert um einen bestimmten Betrag überschritten wird (ausgedrückt als Prozentsatz des zuvor festgelegten Schwellenwertes). Das Erhöhen dieses Werts kann nützlich sein, wenn der Sensor als Lichtsensor für seinen eigenen Bereich verwenden werden soll."
+                    "aggregates_illuminance_threshold": "Magic Areas erstellt einen binären „Licht“-Sensor, der erkennt, wenn die Gesamtbeleuchtungsstärke des Bereichs diesen Schwellenwert überschreitet. Erfordert, dass die Geräteklasse „Beleuchtungsstärke“ für den aggregierten Sensor ausgewählt ist. Zum Deaktivieren auf 0 setzen.",
+                    "aggregates_illuminance_threshold_hysteresis": "[Hysterese](https://www.home-assistant.io/integrations/threshold/#hysteresis) definiert, wie empfindlich der Sensor auf Änderungen seines Werts reagiert. Ein Wert von 0 bewirkt, dass der Sensorzustand jedes Mal umschaltet, wenn die Beleuchtungsstärke den festgelegten Schwellenwert überschreitet. Positive Werte bedeuten, dass der Sensor nur dann den Zustand ändert, wenn der Schwellenwert um einen bestimmten Betrag überschritten wird (ausgedrückt als Prozentsatz des zuvor festgelegten Schwellenwertes). Das Erhöhen dieses Werts kann nützlich sein, wenn der Sensor als Lichtsensor für seinen eigenen Bereich verwenden werden soll."
                 }
             },
             "feature_conf_fan_groups": {
                 "title": "Funktion: Lüftergruppen",
-                "description": "Alle Lüfter Entitäten eines Bereichs gruppieren. Mit dieser Funktion lassen sich Lüfter automatisch steuern – abhängig vom Status eines Bereichs und dem Wert eines Aggregatsensors (z. B. Temperatur). Wird ein definierter Schwellenwert überschritten, schaltet sich der Lüfter ein; fällt der Wert darunter, wird der Lüfter wieder ausgeschaltet. Für die Lüftersteuerung muss die Funktion `Aggregierte Sensoren` aktiviert und die passende Gerätekategorien ausgewählt sein.",
+                "description": "",
                 "data": {
-                    "required_state": "Erforderlicher Zustand",
-                    "tracked_device_class": "Überwachte Gerätekategorie",
-                    "setpoint": "Schwellwert"
+                    "required_state": "",
+                    "tracked_device_class": "",
+                    "setpoint": ""
                 },
                 "data_description": {
-                    "required_state": "Zustand, den der Bereich haben muss, damit die Lüftergruppe eingeschaltet wird.",
-                    "tracked_device_class": "Gerätekategorien, deren aggregierte Werte überwacht werden sollen.",
-                    "setpoint": "Wert, den der überwachte Aggregatsensor mindestens erreichen muss, damit die Lüftergruppe eingeschaltet wird."
+                    "required_state": "",
+                    "tracked_device_class": "",
+                    "setpoint": ""
                 }
             },
             "feature_conf_climate_control": {
-                "title": "Funktion: Klimasteuerung > Auswahl der Entität",
-                "description": "Wähle die Klimaentität die anhand des Bereichszustands gesteuert werden soll.",
+                "title": "",
+                "description": "",
                 "data": {
-                    "entity_id": "Klimaentität"
+                    "entity_id": ""
                 },
                 "data_description": {
-                    "entity_id": "Klimaentität die gesteuert werden soll"
+                    "entity_id": ""
                 }
             },
             "feature_conf_climate_control_select_presets": {
-                "title": "Funktion: Klimasteuerung > Zuweisung von Presets",
-                "description": "Klimaentität steuern, indem Bereichszustände definierten Presets zugewiesen werden. `Schlaf` hat Vorrang vor `Erweitert`, `Erweitert` vor `Belegt`. Weise einem Bereichszustand ein leeres Preset zu, um Preset-Änderungen für diesen Zustand zu deaktivieren.",
+                "title": "",
+                "description": "",
                 "data": {
-                    "preset_clear": "Frei",
-                    "preset_occupied": "Belegt",
-                    "preset_sleep": "Schlaf",
-                    "preset_extended": "Erweitert"
+                    "preset_clear": "",
+                    "preset_occupied": "",
+                    "preset_sleep": "",
+                    "preset_extended": ""
                 },
                 "data_description": {
-                    "preset_clear": "Preset, das beim Zustand `Frei` gesetzt wird",
-                    "preset_occupied": "Preset, das beim Zustand `Belegt` gesetzt wird",
-                    "preset_sleep": "Preset, das beim Zustand `Schlaf` gesetzt wird",
-                    "preset_extended": "Preset, das beim Zustand `Erweitert` gesetzt wird"
+                    "preset_clear": "",
+                    "preset_occupied": "",
+                    "preset_sleep": "",
+                    "preset_extended": ""
                 }
             },
             "feature_conf_ble_trackers": {
@@ -174,44 +174,44 @@
                 }
             },
             "feature_conf_wasp_in_a_box": {
-                "title": "Wasp in a Box",
-                "description": "Wenn eine Wespe erkannt wird, ist sie in der Box. Wird die Box geschlossen, bleibt die Wespe darin. Bleibt die Box geschlossen und die Wespe bewegt sich nicht, wird angenommen, dass sie noch in der Box ist. Öffnet sich die Box und die Wespe bewegt sich nicht, gilt sie als entkommen (nicht mehr in der Box). Diese Funktion überwacht die `Tür`-Aggregatssensoren als Box und die `Bewegung`-Aggregatssensoren als Wespe. Ein neuer Binärsensor wird erstellt und automatisch auf Anwesenheit geprüft.",
+                "title": "",
+                "description": "",
                 "data": {
-                    "delay": "Verzögerung",
+                    "delay": "",
                     "wasp_timeout": "Inaktivitäts-Timeout",
-                    "wasp_device_classes": "Gerätekategorien der Wespe"
+                    "wasp_device_classes": ""
                 },
                 "data_description": {
-                    "delay": "Wartezeit, bevor nach einer Wespe gesucht wird, nachdem sich der Zustand der Box geändert hat. Auf 0 setzen, um die Funktion zu deaktivieren.",
+                    "delay": "",
                     "wasp_timeout": "Wenn größer als 0, wird die Wespe nach dieser Zeitspanne der Inaktivität als abwesend betrachtet.",
-                    "wasp_device_classes": "Wenn andere Aggregate als Wespe berücksichtigt werden sollen, bitte aus der Liste auswählen."
+                    "wasp_device_classes": ""
                 }
             },
             "secondary_states": {
                 "title": "Erweiterte Statusverfolgung",
-                "description": "[Sekundäre Zustände](https://github.com/jseidl/hass-magic_areas/wiki/Area-State) für einen magischen Bereich aktivieren. Sekundäre Zustände werden von Funktionen verwendet, um Lichter nur dann einzuschalten, wenn es dunkel ist, oder um Klimaentitäten erst nach einer `längeren` Zeitspanne einzuschalten oder um keine Benachrichtigungen an einen Bereich zu senden, wenn dieser im `Ruhezustand` ist.",
+                "description": "[Sekundäre Zustände](https://github.com/jseidl/hass-magic_areas/wiki/Area-State) für einen magischen Bereich aktivieren. Sekundäre Zustände werden von Funktionen verwendet, um Lichter nur dann einzuschalten, wenn es dunkel ist, oder um Klimaentitäten erst nach einer „längeren“ Zeitspanne einzuschalten oder um keine Benachrichtigungen an einen Bereich zu senden, wenn dieser im „Ruhezustand“ ist.",
                 "data": {
                     "dark_entity": "Lichtsensor des Bereichs",
-                    "sleep_entity": "Entität zur Überwachung des Schlafzustands eines Bereichs",
+                    "sleep_entity": "Entität zum Verfolgen des Schlafzustands eines Bereichs",
                     "sleep_timeout": "Wie lange soll der Bereich warten, bevor sein Status im Schlafzustand freigegeben wird?",
                     "accent_entity": "Entität zur Verfolgung des akzentuierten Zustands eines Bereichs",
-                    "extended_time": "Der Bereich wird nach einer so langen Belegung als `erweitert` markiert",
+                    "extended_time": "Der Bereich wird nach einer so langen Belegung als „erweitert“ markiert",
                     "extended_timeout": "Wie lange soll der Bereich warten, bevor sein Status freigegeben wird, wenn er sich im erweiterten Zustand befindet?",
-                    "calculation_mode": "Berechnungsmethode für die erweiterte Statusverfolgung"
+                    "calculation_mode": ""
                 },
                 "data_description": {
-                    "dark_entity": "Der Lichtsensor des Bereichs wird verwendet, um den Helligkeitsstatus eines Bereichs (hell/dunkel) zu verfolgen. Dieser wird von Funktionen wie Lichtgruppen verwendet, um Lichter je nach helligkeitsabhängig ein-/auszuschalten.\n\n**Die Verwendung von `Licht`-Sensoren im selben Bereich sollte vermieden werden, da dies zu einer Rückkopplung führen kann.** Es wird empfohlen, entweder `sun.sun` oder einen externen `Licht`-Sensor zu verwenden, der von den gesteuerten Lichtern nicht beeinflusst wird.",
-                    "sleep_entity": "Entität zur Überwachung des Schlafzustands eines Bereichs",
-                    "sleep_timeout": "Wie lange soll der Bereich warten, bevor sein Status im Schlafzustand freigegeben wird?",
-                    "accent_entity": "Entität zur Verfolgung des akzentuierten Zustands eines Bereichs",
-                    "extended_time": "Der Bereich wird nach einer so langen Belegung als `erweitert` markiert",
-                    "extended_timeout": "Wie lange soll der Bereich warten, bevor sein Status freigegeben wird, wenn er sich im erweiterten Zustand befindet?",
-                    "calculation_mode": "Mode of calculating the meta-area secondary states from their children. 'Any' means if any area has the state, 'All' means all areas have to have the state and 'Majority' means >50% of the areas have to have the state."
+                    "dark_entity": "Der Lichtsensor des Bereichs wird verwendet, um den Helligkeitsstatus eines Bereichs (hell/dunkel) zu verfolgen. Dieser wird von Funktionen wie Lichtgruppen verwendet, um Lichter je nach helligkeitsabhängig ein-/auszuschalten.\n\n**Die Verwendung von „Licht“-Sensoren im selben Bereich sollte vermieden werden, da dies zu einer Rückkopplung führen kann.** Es wird empfohlen, entweder „sun.sun“ oder einen externen „Licht“-Sensor zu verwenden, der von den gesteuerten Lichtern nicht beeinflusst wird.",
+                    "sleep_entity": "",
+                    "sleep_timeout": "",
+                    "accent_entity": "",
+                    "extended_time": "",
+                    "extended_timeout": "",
+                    "calculation_mode": ""
                 }
             },
             "area_config": {
                 "title": "Grundlegende Bereichsoptionen",
-                "description": "Grundlegende Optionen des Bereichs konfigurieren. Die Bereichsart wird zur Zuweisung in die [Metabereiche](https://github.com/jseidl/hass-magic_areas/wiki/Meta-Areas) Innenbereich/Außenbereich/Global verwendet. Mithilfe der Optionen zum Ein-/Ausschließen von Entitäten kann genau festgelegt werden, welche Entitäten durch Magic Areas analysiert werden.",
+                "description": "Grundlegende Optionen des Bereichs konfigurieren. Die Bereichsart wird zur Zuweisung in die [Metabereiche](https://github.com/jseidl/hass-magic_areas/wiki/Meta-Areas) Innenbereich/Außenbereich/Global verwendet. Mithilfe der Optionen zum Ein-/Ausschließen von Entitäten kann genau festgelegt werden, welche Entitäten von Magic Areas analysiert werden.",
                 "data": {
                     "include_entities": "Entitäten in die Analyse einschließen",
                     "exclude_entities": "Entitäten von der Analyse ausschließen",
@@ -234,11 +234,11 @@
                     "presence_sensor_device_class": "Geräteklassen für Anwesenheitssensoren",
                     "presence_device_platforms": "Domänen zur Anwesenheitsverfolgung",
                     "keep_only_entities": "Bestätigende Entitäten",
-                    "clear_timeout": "Timeout"
+                    "clear_timeout": "Zeitüberschreitung löschen"
                 },
                 "data_description": {
                     "presence_device_platforms": "Binäre Sensoren sind die Standardquelle für die Anwesenheitsverfolgung. Es können aber bspw. auch Media Player verwendet werden.",
-                    "presence_sensor_device_class": "Welche Geräteklassen von `binären Sensoren` sollen für die Anwesenheitsverfolgung verwendet werden. Übliche aber nicht standardmäßige Optionen sind Tür- und Feuchtigkeitssensoren.",
+                    "presence_sensor_device_class": "Welche Geräteklassen von „binären Sensoren“ sollen für die Anwesenheitsverfolgung verwendet werden. Übliche aber nicht standardmäßige Optionen sind Tür- und Feuchtigkeitssensoren.",
                     "keep_only_entities": "Entitäten auswählen, die lediglich als Bestätigung dienen und nur dann berücksichtigt werden, wenn der Bereich bereits belegt ist. Dies ist nützlich, um zu verhindern, dass überempfindliche Sensoren wie mmWave-Sensoren und BLE-Tracker die Anwesenheit eines Bereichs fälschlicherweise auslösen.",
                     "clear_timeout": "Wie lange soll seit dem letzten Anwesenheitsereignis gewartet werden, bevor der Bereich freigegeben wird?"
                 }
@@ -246,10 +246,10 @@
         },
         "error": {
             "option_error": "Ungültige Option",
-            "malformed_input": "Diese Eingabe ist ungültig",
-            "no_entity_selected": "Keine Entität ausgewählt",
-            "invalid_entity": "Ungültige Entität ausgewählt",
-            "climate_no_preset_support": "Klimaentität unterstützt keine Preset Modi"
+            "malformed_input": "Diese Eingabe ist ungültig:",
+            "no_entity_selected": "",
+            "invalid_entity": "",
+            "climate_no_preset_support": ""
         }
     },
     "entity": {
@@ -257,86 +257,86 @@
             "area_state": {
                 "name": "Status",
                 "state": {
-                  "off": "Frei",
-                  "on": "Belegt"
+                    "off": "",
+                    "on": ""
                 },
                 "state_attributes": {
-                  "areas": {
-                    "name": "Bereiche"
-                  },
-                  "states": {
-                    "name": "Zustände",
-                    "state": {
-                      "clear": "Frei",
-                      "occupied": "Belegt",
-                      "extended": "Erweitert",
-                      "sleep": "Schlaf",
-                      "dark": "Dunkel",
-                      "bright": "Hell"
+                    "areas": {
+                        "name": ""
+                    },
+                    "states": {
+                        "name": "",
+                        "state": {
+                            "clear": "",
+                            "occupied": "",
+                            "extended": "",
+                            "sleep": "",
+                            "dark": "",
+                            "bright": ""
+                        }
+                    },
+                    "active_sensors": {
+                        "name": ""
+                    },
+                    "last_active_sensors": {
+                        "name": ""
+                    },
+                    "presence_sensors": {
+                        "name": ""
+                    },
+                    "type": {
+                        "name": "",
+                        "state": {
+                            "interior": "",
+                            "exterior": ""
+                        }
+                    },
+                    "clear_timeout": {
+                        "name": ""
                     }
-                  },
-                  "active_sensors": {
-                    "name": "Aktive Sensoren"
-                  },
-                  "last_active_sensors": {
-                    "name": "Zuletzt aktive Sensoren"
-                  },
-                  "presence_sensors": {
-                    "name": "Präsenzsensoren"
-                  },
-                  "type": {
-                    "name": "Type",
-                    "state": {
-                      "interior": "Innen",
-                      "exterior": "Außen"
-                    }
-                  },
-                  "clear_timeout": {
-                    "name": "Timeout"
-                  }
                 }
             },
             "ble_tracker_monitor": {
-              "name": "BLE-Tracker Belegung"
+                "name": "BLE-Tracker Belegung"
             },
             "health_problem": {
                 "name": "Umwelt",
                 "state": {
-                    "off": "OK",
-                    "on": "Problem"
+                    "off": "",
+                    "on": ""
                 }
             },
             "threshold_light": {
                 "name": "Licht (berechnet)"
             },
             "wasp_in_a_box": {
-                "name": "Wasp in a Box",
+                "name": "",
                 "state": {
-                    "off": "Keine Wespe in der Box",
-                    "on": "Wespe ist in der Box"
+                    "off": "",
+                    "on": ""
                 },
                 "state_attributes": {
                     "wasp": {
-                        "name": "Wespe",
+                        "name": "",
                         "state": {
-                            "off": "Nicht gesehen",
-                            "on": "Gesehen"
+                            "off": "",
+                            "on": ""
                         }
                     },
                     "box": {
-                        "name": "Box",
+                        "name": "",
                         "state": {
-                            "off": "Geschlossen",
-                            "on": "Offen"
+                            "off": "",
+                            "on": ""
                         }
                     }
                 }
             }
         },
         "fan": {
-          "fan_group": {
-            "name": "Lüfter"
-          }
+            "fan_group": {
+                "name": ""
+            }
         },
         "cover": {
             "cover_group_awning": {
@@ -412,38 +412,38 @@
                 "name": "Klimasteuerung"
             },
             "fan_control": {
-              "name": "Lüftersteuerung"
+                "name": ""
             }
         }
     },
     "selector": {
-      "area_type": {
-        "options": {
-          "interior": "Innen",
-          "exterior": "Außen"
+        "area_type": {
+            "options": {
+                "interior": "",
+                "exterior": ""
+            }
+        },
+        "area_states": {
+            "options": {
+                "clear": "",
+                "occupied": "",
+                "extended": "",
+                "sleep": ""
+            }
+        },
+        "control_on": {
+            "options": {
+                "occupancy": "",
+                "state": ""
+            }
+        },
+        "calculation_mode": {
+            "options": {
+                "any": "",
+                "all": "",
+                "majority": ""
+            }
         }
-      },
-      "area_states": {
-        "options": {
-          "clear": "Frei",
-          "occupied": "Belegt",
-          "extended": "Erweitert",
-          "sleep": "Schlaf"
-        }
-      },
-      "control_on": {
-        "options": {
-          "occupancy": "Wenn der Bereich von `Frei` auf `Belegt` wechselt",
-          "state": "Wenn sich der sekundäre Zustand ändert"
-        }
-      },
-      "calculation_mode": {
-        "options": {
-          "any": "Beliebig",
-          "all": "Alle",
-          "majority": "Mehrheit"
-        }
-      }
     },
     "device": {
         "global": {
