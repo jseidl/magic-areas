@@ -90,12 +90,19 @@
                     "sleep_timeout": "தூக்க நிலையில் இருக்கும்போது மாநிலத்தை அழிப்பதற்கு முன் எவ்வளவு நேரம் காத்திருக்கும்",
                     "accent_entity": "பகுதி உச்சரிப்பு நிலையை கண்காணிக்க பயன்படுத்தப்படும் நிறுவனம்",
                     "extended_time": "இந்த நீண்ட காலமாக ஆக்கிரமிக்கப்பட்ட பின்னர் பகுதி 'நீட்டிக்கப்பட்டதாக' குறிக்கப்படும்",
-                    "extended_timeout": "நீட்டிக்கப்பட்ட நிலையில் இருக்கும்போது மாநிலத்தை அழிப்பதற்கு முன் எவ்வளவு நேரம் காத்திருக்கும்"
+                    "extended_timeout": "நீட்டிக்கப்பட்ட நிலையில் இருக்கும்போது மாநிலத்தை அழிப்பதற்கு முன் எவ்வளவு நேரம் காத்திருக்கும்",
+                    "calculation_mode": ""
                 },
                 "title": "மேம்பட்ட பகுதி மாநில கண்காணிப்பு",
                 "description": "ஒரு மாய பகுதிக்கு ஒரு நிறுவனத்தை ஒதுக்குவதன் மூலம் [இரண்டாம் நிலை மாநிலங்கள்] (https://github.com/jseidl/hass-magic_areas/wiki/area-state) ஐ இயக்கலாம். இரண்டாம் நிலை மாநிலங்கள் விளக்குகள் இருட்டாக இருக்கும்போது அல்லது காலநிலை சாதனங்களை மட்டுமே இயக்கும் போது மட்டுமே பயன்படுத்தப்படுகின்றன.",
                 "data_description": {
-                    "dark_entity": "அறை ஒளி நிலைக்கு ஏற்ப உங்கள் விளக்குகளை இயக்க/அணைக்க ஒளி குழுக்கள் போன்ற அம்சங்களால் பயன்படுத்தப்படும் `பிரகாசமான`/` இருண்ட` நிலையை கண்காணிக்க பகுதியின் ஒளி சென்சார் பயன்படுத்தப்படும்.\n\n ! கட்டுப்படுத்தப்படுகிறது."
+                    "dark_entity": "அறை ஒளி நிலைக்கு ஏற்ப உங்கள் விளக்குகளை இயக்க/அணைக்க ஒளி குழுக்கள் போன்ற அம்சங்களால் பயன்படுத்தப்படும் `பிரகாசமான`/` இருண்ட` நிலையை கண்காணிக்க பகுதியின் ஒளி சென்சார் பயன்படுத்தப்படும்.\n\n ! கட்டுப்படுத்தப்படுகிறது.",
+                    "extended_time": "",
+                    "sleep_entity": "",
+                    "calculation_mode": "",
+                    "extended_timeout": "",
+                    "sleep_timeout": "",
+                    "accent_entity": ""
                 }
             },
             "area_config": {
@@ -128,7 +135,10 @@
                     "aggregates": "மொத்த சென்சார்களை உருவாக்கவும்",
                     "health": "சுகாதார சென்சார்களை உருவாக்கவும்",
                     "presence_hold": "இருப்பு பிடி சுவிட்சை உருவாக்கவும்",
-                    "ble_trackers": "ஊடலை டிராக்கர் சென்சார்களைக் கண்காணிக்கவும்"
+                    "ble_trackers": "ஊடலை டிராக்கர் சென்சார்களைக் கண்காணிக்கவும்",
+                    "fan_groups": "",
+                    "wasp_in_a_box": "",
+                    "climate_control": ""
                 }
             },
             "show_menu": {
@@ -146,7 +156,10 @@
                     "feature_conf_area_aware_media_player": "பகுதி-விழிப்புணர்வு மீடியா பிளேயரை உள்ளமைக்கவும்",
                     "feature_conf_aggregates": "மொத்த சென்சார்களை உள்ளமைக்கவும்",
                     "feature_conf_presence_hold": "இருப்பு பிடி சுவிட்சை உள்ளமைக்கவும்",
-                    "feature_conf_ble_trackers": "BLE TRACKER கண்காணிப்பை உள்ளமைக்கவும்"
+                    "feature_conf_ble_trackers": "BLE TRACKER கண்காணிப்பை உள்ளமைக்கவும்",
+                    "feature_conf_wasp_in_a_box": "",
+                    "feature_conf_climate_control": "",
+                    "feature_conf_fan_groups": ""
                 }
             },
             "feature_conf_health": {
@@ -186,26 +199,147 @@
                     "keep_only_entities": "அறை ஏற்கனவே ஆக்கிரமிக்கப்பட்டிருக்கும்போது மட்டுமே கருதப்படும் இருப்பு-கண்காணிப்பு நிறுவனங்களைத் தேர்ந்தெடுக்கவும். MMWAVE சென்சார்கள் மற்றும் பி.எல்.இ டிராக்கர்கள் போன்ற அதிக உணர்திறன் கொண்ட சென்சார்களைத் தடுக்க இது பயனுள்ளதாக இருக்கும்.",
                     "clear_timeout": "கடைசி இருப்பு நிகழ்விலிருந்து எவ்வளவு காலம் அந்த பகுதியை அழிப்பதற்கு முன்பு காத்திருக்க வேண்டும்"
                 }
+            },
+            "feature_conf_climate_control_select_presets": {
+                "title": "",
+                "data": {
+                    "preset_occupied": "",
+                    "preset_extended": "",
+                    "preset_clear": "",
+                    "preset_sleep": ""
+                },
+                "data_description": {
+                    "preset_occupied": "",
+                    "preset_sleep": "",
+                    "preset_clear": "",
+                    "preset_extended": ""
+                },
+                "description": ""
+            },
+            "feature_conf_wasp_in_a_box": {
+                "data": {
+                    "delay": "",
+                    "wasp_device_classes": ""
+                },
+                "description": "",
+                "data_description": {
+                    "delay": "",
+                    "wasp_device_classes": ""
+                },
+                "title": ""
+            },
+            "feature_conf_climate_control": {
+                "title": "",
+                "description": "",
+                "data_description": {
+                    "entity_id": ""
+                },
+                "data": {
+                    "entity_id": ""
+                }
+            },
+            "feature_conf_fan_groups": {
+                "data_description": {
+                    "setpoint": "",
+                    "required_state": "",
+                    "tracked_device_class": ""
+                },
+                "data": {
+                    "setpoint": "",
+                    "tracked_device_class": "",
+                    "required_state": ""
+                },
+                "title": "",
+                "description": ""
             }
         },
         "error": {
             "option_error": "தவறான விருப்பம்",
-            "malformed_input": "இந்த புலம் தவறானது:"
+            "malformed_input": "இந்த புலம் தவறானது:",
+            "no_entity_selected": "",
+            "invalid_entity": "",
+            "climate_no_preset_support": ""
         }
     },
     "entity": {
         "binary_sensor": {
             "health_problem": {
-                "name": "பகுதி உடல்நலம்"
+                "name": "பகுதி உடல்நலம்",
+                "state": {
+                    "off": "",
+                    "on": ""
+                }
             },
             "threshold_light": {
                 "name": "ஒளி (கணக்கிடப்பட்டது)"
             },
             "area_state": {
-                "name": "பகுதி மாநிலம்"
+                "name": "பகுதி மாநிலம்",
+                "state_attributes": {
+                    "areas": {
+                        "name": ""
+                    },
+                    "states": {
+                        "state": {
+                            "bright": "",
+                            "dark": "",
+                            "extended": "",
+                            "clear": "",
+                            "sleep": "",
+                            "occupied": ""
+                        },
+                        "name": ""
+                    },
+                    "clear_timeout": {
+                        "name": ""
+                    },
+                    "type": {
+                        "state": {
+                            "exterior": "",
+                            "interior": ""
+                        },
+                        "name": ""
+                    },
+                    "last_active_sensors": {
+                        "name": ""
+                    },
+                    "presence_sensors": {
+                        "name": ""
+                    },
+                    "active_sensors": {
+                        "name": ""
+                    }
+                },
+                "state": {
+                    "on": "",
+                    "off": ""
+                }
             },
             "ble_tracker_monitor": {
                 "name": "BLE TRACKER வன்கவர்வு"
+            },
+            "wasp_in_a_box": {
+                "state": {
+                    "on": "",
+                    "off": ""
+                },
+                "state_attributes": {
+                    "wasp": {
+                        "state": {
+                            "off": "",
+                            "on": ""
+                        },
+                        "name": ""
+                    },
+                    "box": {
+                        "state": {
+                            "on": "",
+                            "off": ""
+                        },
+                        "name": ""
+                    }
+                },
+                "name": ""
             }
         },
         "climate": {
@@ -285,6 +419,14 @@
             },
             "climate_control": {
                 "name": "காலநிலை கட்டுப்பாடு"
+            },
+            "fan_control": {
+                "name": ""
+            }
+        },
+        "fan": {
+            "fan_group": {
+                "name": ""
             }
         }
     },
@@ -299,5 +441,34 @@
             "name": "வெளிப்புறம்"
         }
     },
-    "title": "மேசிக் பகுதிகள்"
+    "title": "மேசிக் பகுதிகள்",
+    "selector": {
+        "control_on": {
+            "options": {
+                "occupancy": "",
+                "state": ""
+            }
+        },
+        "area_states": {
+            "options": {
+                "extended": "",
+                "clear": "",
+                "sleep": "",
+                "occupied": ""
+            }
+        },
+        "calculation_mode": {
+            "options": {
+                "majority": "",
+                "any": "",
+                "all": ""
+            }
+        },
+        "area_type": {
+            "options": {
+                "exterior": "",
+                "interior": ""
+            }
+        }
+    }
 }
