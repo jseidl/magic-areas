@@ -22,8 +22,8 @@
                 "title": "Funktionen auswählen",
                 "description": "Funktionen auswählen, die für diesen Bereich aktiviert werden sollen. Sofern Konfigurationsoptionen für diese Funktion vorhanden sind, wird ein weiterer Menüeintrag zum Konfigurieren der Funktion angezeigt.",
                 "data": {
-                    "fan_groups": "Lüftergruppen",
-                    "climate_control": "Klimasteuerung",
+                    "fan_groups": "Erzeuge Ventilator Gruppe",
+                    "climate_control": "Erstelle Klima Controller",
                     "media_player_groups": "Erstellen von Media Player Gruppen",
                     "light_groups": "Erstellen von Lichtgruppen ",
                     "cover_groups": "Erstellen von Abdeckungsgruppen",
@@ -32,7 +32,7 @@
                     "health": "Erstellen von Umweltsensoren",
                     "presence_hold": "Erstellen eines Anwesenheitshalteschalters",
                     "ble_trackers": "Überwache Bluetooth-Tracker-Sensoren.",
-                    "wasp_in_a_box": "Wasp in a Box"
+                    "wasp_in_a_box": "Erstelle Wasp in a Box Sensor"
                 }
             },
             "show_menu": {
@@ -45,14 +45,14 @@
                     "select_features": "Funktionsauswahl",
                     "finish": "Speichern und beenden",
                     "feature_conf_health": "Umweltsensoren konfigurieren",
-                    "feature_conf_fan_groups": "Lüftergruppen konfigurieren",
-                    "feature_conf_climate_control": "Klimasteuerung konfigurieren",
+                    "feature_conf_fan_groups": "Konfiguriere Lüfter Gruppen",
+                    "feature_conf_climate_control": "Konfiguriere Klimasteuerung",
                     "feature_conf_light_groups": "Lichtgruppen konfigurieren",
                     "feature_conf_area_aware_media_player": "Bereichsabhängigen Media Player konfigurieren",
                     "feature_conf_aggregates": "Aggregierte Sensoren konfigurieren",
                     "feature_conf_presence_hold": "Anwesenheitshalteschalter konfigurieren",
                     "feature_conf_ble_trackers": "Konfigurieren Sie die BLE-Tracker-Überwachung",
-                    "feature_conf_wasp_in_a_box": "Wasp in a Box konfigurieren"
+                    "feature_conf_wasp_in_a_box": "Konfiguriere Wasp in a Box"
                 }
             },
             "feature_conf_health": {
@@ -124,7 +124,7 @@
                 }
             },
             "feature_conf_fan_groups": {
-                "title": "Funktion: Lüftergruppen",
+                "title": "Feature: Lüfter Gruppen",
                 "description": "",
                 "data": {
                     "required_state": "",
