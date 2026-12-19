@@ -30,7 +30,10 @@
                     "aggregates": "Creëer geaggregeerde sensoren",
                     "health": "Creëer gezondheidssensoren",
                     "presence_hold": "Maak een aanwezigheids-houdschakelaar",
-                    "ble_trackers": "Monitor Bluetooth-trackersensoren"
+                    "ble_trackers": "Monitor Bluetooth-trackersensoren",
+                    "fan_groups": "",
+                    "wasp_in_a_box": "",
+                    "climate_control": ""
                 }
             },
             "show_menu": {
@@ -48,7 +51,10 @@
                     "feature_conf_area_aware_media_player": "Configureer gebiedsbewuste mediaspeler",
                     "feature_conf_aggregates": "Configureer aggregaatsensoren",
                     "feature_conf_presence_hold": "Configureer de aanwezigheids-houdschakelaar",
-                    "feature_conf_ble_trackers": "Configureer BLE-trackerbewaking"
+                    "feature_conf_ble_trackers": "Configureer BLE-trackerbewaking",
+                    "feature_conf_wasp_in_a_box": "",
+                    "feature_conf_climate_control": "",
+                    "feature_conf_fan_groups": ""
                 }
             },
             "feature_conf_health": {
@@ -138,10 +144,17 @@
                     "sleep_timeout": "Hoe lang het gebied zal wachten voordat de status wordt gewist wanneer deze zich in de slaapstand bevindt",
                     "accent_entity": "Entiteit die wordt gebruikt om de status met gebiedsaccenten bij te houden",
                     "extended_time": "Het gebied wordt gemarkeerd als 'uitgebreid' nadat het zo lang bezet is geweest",
-                    "extended_timeout": "Hoe lang het gebied zal wachten voordat de status wordt gewist wanneer deze zich in de uitgebreide status bevindt"
+                    "extended_timeout": "Hoe lang het gebied zal wachten voordat de status wordt gewist wanneer deze zich in de uitgebreide status bevindt",
+                    "calculation_mode": ""
                 },
                 "data_description": {
-                    "dark_entity": "De lichtsensor van het gebied wordt gebruikt om de status 'helder'/'donker' van het gebied bij te houden. Deze wordt gebruikt door functies zoals Lichtgroepen om uw verlichting aan/uit te zetten op basis van de helderheidsstatus van de kamer.\n\n**Vermijd het gebruik van een 'licht'-sensor in hetzelfde gebied, omdat dit een feedbacklus kan veroorzaken.** Het wordt aanbevolen om 'sun.sun' of een externe 'licht'-sensor te gebruiken die niet wordt beïnvloed door de lichten gecontroleerd wordt."
+                    "dark_entity": "De lichtsensor van het gebied wordt gebruikt om de status 'helder'/'donker' van het gebied bij te houden. Deze wordt gebruikt door functies zoals Lichtgroepen om uw verlichting aan/uit te zetten op basis van de helderheidsstatus van de kamer.\n\n**Vermijd het gebruik van een 'licht'-sensor in hetzelfde gebied, omdat dit een feedbacklus kan veroorzaken.** Het wordt aanbevolen om 'sun.sun' of een externe 'licht'-sensor te gebruiken die niet wordt beïnvloed door de lichten gecontroleerd wordt.",
+                    "extended_time": "",
+                    "sleep_entity": "",
+                    "calculation_mode": "",
+                    "extended_timeout": "",
+                    "sleep_timeout": "",
+                    "accent_entity": ""
                 }
             },
             "area_config": {
@@ -187,26 +200,147 @@
                     "ble_tracker_entities": "BLE Trackers zoals [room-assistant](https://github.com/mKeRix/room-assistant), [Bermuda](https://github.com/agittins/bermuda) en [ESPresence](https://github.com/ESPresense/ESPresense) creëren sensoren die de status veranderen naar het gebied waar het apparaat zich het dichtst bij bevond."
                 },
                 "description": "Volgt sensoren van BLE Trackers en creëert een bijbehorende binaire `bezettings`-sensor voor het gebied die wordt ingeschakeld wanneer de BLE-trackersensor een status heeft die gelijk is aan de naam of ID van het gebied. **Deze functie voert _GEEN_ BLE-tracking zelf uit.**"
+            },
+            "feature_conf_climate_control_select_presets": {
+                "title": "",
+                "data": {
+                    "preset_occupied": "",
+                    "preset_extended": "",
+                    "preset_clear": "",
+                    "preset_sleep": ""
+                },
+                "data_description": {
+                    "preset_occupied": "",
+                    "preset_sleep": "",
+                    "preset_clear": "",
+                    "preset_extended": ""
+                },
+                "description": ""
+            },
+            "feature_conf_wasp_in_a_box": {
+                "data": {
+                    "delay": "",
+                    "wasp_device_classes": ""
+                },
+                "description": "",
+                "data_description": {
+                    "delay": "",
+                    "wasp_device_classes": ""
+                },
+                "title": ""
+            },
+            "feature_conf_climate_control": {
+                "title": "",
+                "description": "",
+                "data_description": {
+                    "entity_id": ""
+                },
+                "data": {
+                    "entity_id": ""
+                }
+            },
+            "feature_conf_fan_groups": {
+                "data_description": {
+                    "setpoint": "",
+                    "required_state": "",
+                    "tracked_device_class": ""
+                },
+                "data": {
+                    "setpoint": "",
+                    "tracked_device_class": "",
+                    "required_state": ""
+                },
+                "title": "",
+                "description": ""
             }
         },
         "error": {
             "option_error": "Ongeldige optie",
-            "malformed_input": "Dit veld is ongeldig:"
+            "malformed_input": "Dit veld is ongeldig:",
+            "no_entity_selected": "",
+            "invalid_entity": "",
+            "climate_no_preset_support": ""
         }
     },
     "entity": {
         "binary_sensor": {
             "area_state": {
-                "name": "Gebied staat"
+                "name": "Gebied staat",
+                "state_attributes": {
+                    "areas": {
+                        "name": ""
+                    },
+                    "states": {
+                        "state": {
+                            "bright": "",
+                            "dark": "",
+                            "extended": "",
+                            "clear": "",
+                            "sleep": "",
+                            "occupied": ""
+                        },
+                        "name": ""
+                    },
+                    "clear_timeout": {
+                        "name": ""
+                    },
+                    "type": {
+                        "state": {
+                            "exterior": "",
+                            "interior": ""
+                        },
+                        "name": ""
+                    },
+                    "last_active_sensors": {
+                        "name": ""
+                    },
+                    "presence_sensors": {
+                        "name": ""
+                    },
+                    "active_sensors": {
+                        "name": ""
+                    }
+                },
+                "state": {
+                    "on": "",
+                    "off": ""
+                }
             },
             "health_problem": {
-                "name": "Gebied Gezondheid"
+                "name": "Gebied Gezondheid",
+                "state": {
+                    "off": "",
+                    "on": ""
+                }
             },
             "threshold_light": {
                 "name": "Licht (berekend)"
             },
             "ble_tracker_monitor": {
                 "name": "BLE tracker Bezetting"
+            },
+            "wasp_in_a_box": {
+                "state": {
+                    "on": "",
+                    "off": ""
+                },
+                "state_attributes": {
+                    "wasp": {
+                        "state": {
+                            "off": "",
+                            "on": ""
+                        },
+                        "name": ""
+                    },
+                    "box": {
+                        "state": {
+                            "on": "",
+                            "off": ""
+                        },
+                        "name": ""
+                    }
+                },
+                "name": ""
             }
         },
         "climate": {
@@ -286,6 +420,14 @@
             },
             "climate_control": {
                 "name": "Klimaatcontrole"
+            },
+            "fan_control": {
+                "name": ""
+            }
+        },
+        "fan": {
+            "fan_group": {
+                "name": ""
             }
         }
     },
@@ -298,6 +440,35 @@
         },
         "exterior": {
             "name": "Exterior"
+        }
+    },
+    "selector": {
+        "control_on": {
+            "options": {
+                "occupancy": "",
+                "state": ""
+            }
+        },
+        "area_states": {
+            "options": {
+                "extended": "",
+                "clear": "",
+                "sleep": "",
+                "occupied": ""
+            }
+        },
+        "calculation_mode": {
+            "options": {
+                "majority": "",
+                "any": "",
+                "all": ""
+            }
+        },
+        "area_type": {
+            "options": {
+                "exterior": "",
+                "interior": ""
+            }
         }
     }
 }
