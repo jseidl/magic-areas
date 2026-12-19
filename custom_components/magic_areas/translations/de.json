@@ -25,13 +25,13 @@
                     "fan_groups": "Lüftergruppen",
                     "climate_control": "Klimasteuerung",
                     "media_player_groups": "Erstellen von Media Player Gruppen",
-                    "light_groups": "Lichtgruppen",
+                    "light_groups": "Erstellen von Lichtgruppen ",
                     "cover_groups": "Erstellen von Abdeckungsgruppen",
                     "area_aware_media_player": "Erstellen eines bereichsabhängigen Media Players",
                     "aggregates": "Erstellen von aggregierten Sensoren",
                     "health": "Erstellen von Umweltsensoren",
                     "presence_hold": "Erstellen eines Anwesenheitshalteschalters",
-                    "ble_trackers": "BLE-Tracker-Überwachung",
+                    "ble_trackers": "Überwache Bluetooth-Tracker-Sensoren.",
                     "wasp_in_a_box": "Wasp in a Box"
                 }
             },
@@ -51,7 +51,7 @@
                     "feature_conf_area_aware_media_player": "Bereichsabhängigen Media Player konfigurieren",
                     "feature_conf_aggregates": "Aggregierte Sensoren konfigurieren",
                     "feature_conf_presence_hold": "Anwesenheitshalteschalter konfigurieren",
-                    "feature_conf_ble_trackers": "BLE-Tracker-Überwachung konfigurieren",
+                    "feature_conf_ble_trackers": "Konfigurieren Sie die BLE-Tracker-Überwachung",
                     "feature_conf_wasp_in_a_box": "Wasp in a Box konfigurieren"
                 }
             },
@@ -167,7 +167,7 @@
                 "title": "BLE-Tracker-Integration",
                 "description": "Verfolgt Sensoren von BLE-Trackern und erstellt einen entsprechenden `occupancy`-Binärsensor für den Bereich, der aktiviert wird, wenn der BLE-Tracker-Sensor einen Zustand hat, der dem Namen oder der ID des Bereichs entspricht. **Diese Funktion führt _KEIN_ BLE-Tracking selbst durch.**",
                 "data": {
-                    "ble_tracker_entities": "Zu verfolgende BLE-Tracker Entitäten."
+                    "ble_tracker_entities": "Zu verfolgende Entitäten von BLE-Trackern."
                 },
                 "data_description": {
                     "ble_tracker_entities": "BLE-Tracker wie [room-assistant](https://github.com/mKeRix/room-assistant), [Bermuda](https://github.com/agittins/bermuda) und [ESPresence](https://github.com/ESPresense/ESPresense) erstellen Sensoren, die ihren Zustand je nach Bereich ändern, dem sich das Gerät näher befand."
@@ -297,7 +297,7 @@
                 }
             },
             "ble_tracker_monitor": {
-                "name": "BLE-Tracker Belegung"
+                "name": "BLE-Tracker-Belegung"
             },
             "health_problem": {
                 "name": "Umwelt",
