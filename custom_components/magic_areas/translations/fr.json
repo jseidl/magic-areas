@@ -32,7 +32,8 @@
                     "presence_hold": "Créer un interrupteur de maintien de présence",
                     "ble_trackers": "Surveiller les capteurs de suivi Bluetooth",
                     "fan_groups": "Créer groupes ventilateurs",
-                    "climate_control": "Créer contrôleur climat"
+                    "climate_control": "Créer contrôleur climat",
+                    "wasp_in_a_box": ""
                 }
             },
             "show_menu": {
@@ -52,7 +53,8 @@
                     "feature_conf_presence_hold": "Configurer l'interrupteur de maintien de présence",
                     "feature_conf_ble_trackers": "Configurer la surveillance du tracker BLE",
                     "feature_conf_fan_groups": "Configurer groupes ventilateurs",
-                    "feature_conf_climate_control": "Configurer contrôle climat"
+                    "feature_conf_climate_control": "Configurer contrôle climat",
+                    "feature_conf_wasp_in_a_box": ""
                 }
             },
             "feature_conf_health": {
@@ -241,8 +243,15 @@
             },
             "feature_conf_wasp_in_a_box": {
                 "data": {
-                    "delay": "Délai"
-                }
+                    "delay": "Délai",
+                    "wasp_device_classes": ""
+                },
+                "description": "",
+                "data_description": {
+                    "delay": "",
+                    "wasp_device_classes": ""
+                },
+                "title": ""
             }
         },
         "error": {
@@ -274,8 +283,10 @@
                     },
                     "type": {
                         "state": {
-                            "exterior": "Extérieur"
-                        }
+                            "exterior": "Extérieur",
+                            "interior": ""
+                        },
+                        "name": ""
                     },
                     "last_active_sensors": {
                         "name": "Derniers capteurs actifs"
@@ -298,7 +309,8 @@
             "health_problem": {
                 "name": "Santé de la pièce",
                 "state": {
-                    "off": "Sain"
+                    "off": "Sain",
+                    "on": ""
                 }
             },
             "threshold_light": {
@@ -312,10 +324,23 @@
                     "box": {
                         "name": "Boîte",
                         "state": {
-                            "off": "Fermé"
+                            "off": "Fermé",
+                            "on": ""
                         }
+                    },
+                    "wasp": {
+                        "state": {
+                            "off": "",
+                            "on": ""
+                        },
+                        "name": ""
                     }
-                }
+                },
+                "state": {
+                    "on": "",
+                    "off": ""
+                },
+                "name": ""
             }
         },
         "climate": {
@@ -420,19 +445,29 @@
     "selector": {
         "area_type": {
             "options": {
-                "exterior": "Extérieur"
+                "exterior": "Extérieur",
+                "interior": ""
             }
         },
         "area_states": {
             "options": {
                 "clear": "Effacer",
-                "extended": "Étendu"
+                "extended": "Étendu",
+                "sleep": "",
+                "occupied": ""
             }
         },
         "calculation_mode": {
             "options": {
                 "all": "Tout",
-                "any": "N'importe quel"
+                "any": "N'importe quel",
+                "majority": ""
+            }
+        },
+        "control_on": {
+            "options": {
+                "occupancy": "",
+                "state": ""
             }
         }
     }
