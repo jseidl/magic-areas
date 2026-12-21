@@ -3,427 +3,429 @@
         "step": {
             "feature_conf_health": {
                 "data": {
-                    "health_binary_sensor_device_classes": ""
+                    "health_binary_sensor_device_classes": "Enhetsklasser att spåra"
                 },
-                "title": "",
-                "description": ""
+                "title": "Hälsosensor",
+                "description": "Du kan välja en uppsättning enhetsklasser för `binary sensor` som hälsosensorn ska övervaka och som kan användas i automatiseringar."
             },
             "secondary_states": {
                 "data": {
-                    "dark_entity": "",
-                    "calculation_mode": "",
-                    "extended_time": "",
-                    "sleep_timeout": "",
-                    "sleep_entity": "",
-                    "accent_entity": "",
-                    "extended_timeout": ""
+                    "dark_entity": "Områdets ljussensor",
+                    "calculation_mode": "Beräkningsläge för sekundära tillstånd",
+                    "extended_time": "Tid som krävs för förlängt tillstånd",
+                    "sleep_timeout": "Tidsgräns för att markera området som tomt (sömn)",
+                    "sleep_entity": "Entitet för sömntillstånd",
+                    "accent_entity": "Entitet för accentuerat tillstånd",
+                    "extended_timeout": "Tidsgräns för att markera området som tomt (förlängt)"
                 },
                 "data_description": {
-                    "extended_time": "",
-                    "sleep_entity": "",
-                    "dark_entity": "",
-                    "calculation_mode": "",
-                    "extended_timeout": "",
-                    "sleep_timeout": "",
-                    "accent_entity": ""
+                    "extended_time": "Området markeras som ”extended” efter att ha varit upptaget så här länge",
+                    "sleep_entity": "Entitet som används för att spåra områdets sömntillstånd",
+                    "dark_entity": "Områdets ljussensor används för att spåra tillstånden `bright` och `dark`. Funktioner som belysningsgrupper använder dem för att tända och släcka lampor efter rummets ljusnivå.\n\n**Undvik att använda en `light`-sensor i samma område eftersom det kan skapa en återkopplingsloop.** Använd helst `sun.sun` eller en yttre `light`-sensor som inte påverkas av lamporna som styrs.",
+                    "calculation_mode": "Läge för att beräkna metaområdets sekundära tillstånd från dess underområden. ”Any” betyder att något område har tillståndet, ”All” att alla områden har det och ”Majority” att mer än 50 % av områdena har det.",
+                    "extended_timeout": "Hur länge området väntar innan tillståndet rensas i det förlängda tillståndet",
+                    "sleep_timeout": "Hur länge området väntar innan tillståndet rensas i sömntillståndet",
+                    "accent_entity": "Entitet som används för att spåra områdets accentuerade tillstånd"
                 },
-                "description": "",
-                "title": ""
+                "description": "Du kan aktivera [sekundära tillstånd](https://github.com/jseidl/hass-magic_areas/wiki/Area-State) för ett magiskt område genom att tilldela det en entitet. Funktioner använder sekundära tillstånd för att exempelvis tända lampor bara när det är mörkt, slå på klimatenheter först efter en period i `extended` eller avstå från aviseringar när området är i `sleep`.",
+                "title": "Avancerad spårning av områdestillstånd"
             },
             "feature_conf_ble_trackers": {
-                "title": "",
+                "title": "BLE Tracker-integrering",
                 "data_description": {
-                    "ble_tracker_entities": ""
+                    "ble_tracker_entities": "BLE Trackers som [room-assistant](https://github.com/mKeRix/room-assistant), [Bermuda](https://github.com/agittins/bermuda) och [ESPresence](https://github.com/ESPresense/ESPresense) skapar sensorer vars tillstånd ändras till det område som enheten är närmast."
                 },
-                "description": "",
+                "description": "Spårar sensorer från BLE Trackers och skapar en motsvarande binär `occupancy`-sensor för området. Den slås på när BLE-spårningssensorns tillstånd motsvarar områdets namn eller ID. **Den här funktionen utför _INTE_ BLE-spårning själv.**",
                 "data": {
-                    "ble_tracker_entities": ""
+                    "ble_tracker_entities": "Entiteter från BLE Trackers som ska spåras."
                 }
             },
             "feature_conf_light_groups": {
                 "data": {
-                    "sleep_lights_act_on": "",
-                    "overhead_lights": "",
-                    "task_lights_states": "",
-                    "sleep_lights_states": "",
-                    "accent_lights_act_on": "",
-                    "accent_lights_states": "",
-                    "sleep_lights": "",
-                    "overhead_lights_states": "",
-                    "task_lights": "",
-                    "accent_lights": "",
-                    "task_lights_act_on": "",
-                    "overhead_lights_act_on": ""
+                    "sleep_lights_act_on": "När ska sovbelysningen styras?",
+                    "overhead_lights": "Takbelysning",
+                    "task_lights_states": "Tillstånd då arbetsbelysningen är tänd",
+                    "sleep_lights_states": "Tillstånd då sovbelysningen är tänd",
+                    "accent_lights_act_on": "När ska accentbelysningen styras?",
+                    "accent_lights_states": "Tillstånd då accentbelysningen är tänd",
+                    "sleep_lights": "Sovbelysning",
+                    "overhead_lights_states": "Tillstånd då takbelysningen är tänd",
+                    "task_lights": "Arbetsbelysning",
+                    "accent_lights": "Accentbelysning",
+                    "task_lights_act_on": "När ska arbetsbelysningen styras?",
+                    "overhead_lights_act_on": "När ska takbelysningen styras?"
                 },
                 "data_description": {
-                    "task_lights_states": "",
-                    "overhead_lights_states": "",
-                    "accent_lights_act_on": "",
-                    "sleep_lights_states": "",
-                    "accent_lights_states": "",
-                    "sleep_lights_act_on": "",
-                    "overhead_lights_act_on": "",
-                    "task_lights_act_on": ""
+                    "task_lights_states": "Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.",
+                    "overhead_lights_states": "Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.",
+                    "accent_lights_act_on": "Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.",
+                    "sleep_lights_states": "Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.",
+                    "accent_lights_states": "Konfigurera vilka områdestillstånd som ska aktivera belysningsgruppen. Grupperna slås `on` när området har detta tillstånd och `off` när området lämnar tillstånden. Om lamporna ska förbli `on` efter en längre tid måste du även välja tillståndet `extended`.",
+                    "sleep_lights_act_on": "Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.",
+                    "overhead_lights_act_on": "Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen.",
+                    "task_lights_act_on": "Välj om belysningsgruppen ska styras bara när någon först kommer in i området, bara när områdets tillstånd ändras eller i båda fallen."
                 },
-                "description": "",
-                "title": ""
+                "description": "Magic Areas skapar dessa fyra (plus en global) [belysningsgrupper](https://github.com/jseidl/hass-magic_areas/wiki/Light-Groups) när du tilldelar lampor till dem. Som standard är de vanliga ljusgrupper, men de kan styras automatiskt om du kopplar dem till områdestillstånd och aktiverar brytaren för belysningsstyrning som skapas när funktionen aktiveras. Alla lampor släcks när området blir tomt. Fler tillstånd kan låsas upp genom att konfigurera `Advanced area state tracking`.",
+                "title": "Belysningsgrupper"
             },
             "area_config": {
                 "data_description": {
-                    "reload_on_registry_change": "",
-                    "ignore_diagnostic_entities": "",
-                    "type": "",
-                    "include_entities": "",
-                    "exclude_entities": ""
+                    "reload_on_registry_change": "Läs automatiskt in det magiska området på nytt när en entitet eller enhet tilldelas eller flyttas till ett område.",
+                    "ignore_diagnostic_entities": "Magic Areas kan ignorera diagnostik- och konfigurationsentiteter som vanligtvis är irrelevanta.",
+                    "type": "Om du anger en områdestyp kan metaområden för Interior/Exterior skapas.",
+                    "include_entities": "Magic Areas kan ta hänsyn till entiteter från andra områden, även andra magiska entiteter. Du kan till exempel låta ett rums binära närvarosensor fungera som närvarosensor i ett annat rum.",
+                    "exclude_entities": "Entiteter som listas här ignoreras helt av Magic Areas. Använd detta om entiteter som enheternas temperatursensorer ger missvisande data."
                 },
-                "title": "",
+                "title": "Grundläggande områdesalternativ",
                 "data": {
-                    "reload_on_registry_change": "",
-                    "exclude_entities": "",
-                    "include_entities": "",
-                    "ignore_diagnostic_entities": "",
-                    "type": ""
+                    "reload_on_registry_change": "Läs automatiskt in det magiska området på nytt vid registerändringar",
+                    "exclude_entities": "Uteslut entiteter från analysen",
+                    "include_entities": "Inkludera entiteter i området",
+                    "ignore_diagnostic_entities": "Ignorera diagnostik- och konfigurationsentiteter",
+                    "type": "Områdestyp (inre/yttre)"
                 },
-                "description": ""
+                "description": "Konfigurera grundläggande alternativ för området. Områdestypen används för [metaområdena](https://github.com/jseidl/hass-magic_areas/wiki/Meta-Areas) Interior/Exterior/Global. Du kan finjustera vilka entiteter Magic Areas analyserar med alternativen för att inkludera och utesluta entiteter."
             },
             "select_features": {
                 "data": {
-                    "media_player_groups": "",
-                    "presence_hold": "",
-                    "light_groups": "",
-                    "ble_trackers": "",
-                    "fan_groups": "",
-                    "wasp_in_a_box": "",
-                    "aggregates": "",
-                    "climate_control": "",
-                    "health": "",
-                    "area_aware_media_player": "",
-                    "cover_groups": ""
+                    "media_player_groups": "Skapa grupper av mediespelare",
+                    "presence_hold": "Skapa en brytare för kvarhållen närvaro",
+                    "light_groups": "Skapa belysningsgrupper",
+                    "ble_trackers": "Övervaka Bluetooth-spårningssensorer",
+                    "fan_groups": "Skapa fläktgrupper",
+                    "wasp_in_a_box": "Skapa en Wasp in a Box-sensor",
+                    "aggregates": "Skapa aggregerade sensorer",
+                    "climate_control": "Skapa klimatstyrning",
+                    "health": "Skapa hälsosensorer",
+                    "area_aware_media_player": "Områdesmedveten mediespelare",
+                    "cover_groups": "Skapa grupper av jalusier"
                 },
-                "title": "",
-                "description": ""
+                "title": "Funktionsval",
+                "description": "Välj vilka funktioner du vill aktivera för området. Ett nytt menyalternativ visas för att konfigurera funktionen om det finns inställningar för den."
             },
             "show_menu": {
                 "menu_options": {
-                    "area_config": "",
-                    "presence_tracking": "",
-                    "feature_conf_wasp_in_a_box": "",
-                    "feature_conf_climate_control": "",
-                    "feature_conf_presence_hold": "",
-                    "feature_conf_aggregates": "",
-                    "feature_conf_area_aware_media_player": "",
-                    "feature_conf_light_groups": "",
-                    "finish": "",
-                    "select_features": "",
-                    "feature_conf_fan_groups": "",
-                    "feature_conf_ble_trackers": "",
-                    "secondary_states": "",
-                    "feature_conf_health": ""
+                    "area_config": "Grundläggande områdesalternativ",
+                    "presence_tracking": "Alternativ för närvarospårning",
+                    "feature_conf_wasp_in_a_box": "Konfigurera Wasp in a Box",
+                    "feature_conf_climate_control": "Konfigurera klimatstyrning",
+                    "feature_conf_presence_hold": "Konfigurera brytare för kvarhållen närvaro",
+                    "feature_conf_aggregates": "Konfigurera aggregerade sensorer",
+                    "feature_conf_area_aware_media_player": "Konfigurera områdesmedveten mediespelare",
+                    "feature_conf_light_groups": "Konfigurera belysningsgrupper",
+                    "finish": "Save & Exit",
+                    "select_features": "Funktionsval",
+                    "feature_conf_fan_groups": "Konfigurera fläktgrupper",
+                    "feature_conf_ble_trackers": "Konfigurera övervakning av BLE Tracker",
+                    "secondary_states": "Avancerad spårning av områdestillstånd",
+                    "feature_conf_health": "Konfigurera hälsosensor"
                 },
-                "description": "",
-                "title": ""
+                "description": "Magic Areas har grundläggande närvarodetektering som standard. Du kan konfigurera avancerad tillståndsspårning, justera närvarospårningen och aktivera fler funktioner. Alternativen sparas först när du väljer `Save & Exit`.",
+                "title": "Alternativ för Magic Areas"
             },
             "presence_tracking": {
                 "data_description": {
-                    "keep_only_entities": "",
-                    "clear_timeout": "",
-                    "presence_device_platforms": "",
-                    "presence_sensor_device_class": ""
+                    "keep_only_entities": "Välj närvarospårande entiteter som bara ska beaktas när rummet redan är upptaget. Det kan hindra överkänsliga sensorer, som mmWave-sensorer och BLE-spårare, från att felaktigt aktivera områdets närvaro.",
+                    "clear_timeout": "Hur länge efter den senaste närvarohändelsen området ska vänta innan det markeras som tomt",
+                    "presence_device_platforms": "Binära sensorer är vanligtvis standardkällan för närvaro, men medieenheter kan också användas.",
+                    "presence_sensor_device_class": "Ange vilka enhetsklasser för `binary sensors` som används för närvarospårning. Vanliga alternativ utanför standardvalet är dörr och luftfuktighet."
                 },
                 "data": {
-                    "presence_sensor_device_class": "",
-                    "clear_timeout": "",
-                    "presence_device_platforms": "",
-                    "keep_only_entities": ""
+                    "presence_sensor_device_class": "Enhetsklasser för närvarosensorer",
+                    "clear_timeout": "Tidsgräns för att markera området som tomt",
+                    "presence_device_platforms": "Plattformar för närvarodetektering",
+                    "keep_only_entities": "Behåll endast entiteter"
                 },
-                "description": "",
-                "title": ""
+                "description": "Konfigurera vilka plattformar och enhetsklasser för binära sensorer som används för [närvarospårning](https://github.com/jseidl/hass-magic_areas/wiki/Presence-Sensing). Här kan du också ange hur länge Magic Area väntar innan området markeras som tomt efter den senaste närvarohändelsen.",
+                "title": "Närvarospårning"
             },
             "feature_conf_climate_control_select_presets": {
-                "title": "",
+                "title": "Funktion: Klimatstyrning > Koppling av förinställningar",
                 "data": {
-                    "preset_occupied": "",
-                    "preset_extended": "",
-                    "preset_clear": "",
-                    "preset_sleep": ""
+                    "preset_occupied": "Upptaget",
+                    "preset_extended": "Förlängt",
+                    "preset_clear": "Tomt",
+                    "preset_sleep": "Sömn"
                 },
                 "data_description": {
-                    "preset_occupied": "",
-                    "preset_sleep": "",
-                    "preset_clear": "",
-                    "preset_extended": ""
+                    "preset_occupied": "Förinställning vid tillståndet `occupied`.",
+                    "preset_sleep": "Förinställning vid tillståndet `sleep`.",
+                    "preset_clear": "Förinställning vid tillståndet `clear`.",
+                    "preset_extended": "Förinställning vid tillståndet `extended`."
                 },
-                "description": ""
+                "description": "Styr en klimatentitet genom att koppla förinställningar till områdets tillstånd. Tillståndet `extended` har företräde framför `occupied` och `sleep` har företräde framför både `extended` och `occupied`. Koppla ett tillstånd till en tom förinställning för att inte ändra förinställningen för det tillståndet."
             },
             "feature_conf_aggregates": {
                 "data": {
-                    "aggregates_min_entities": "",
-                    "aggregates_sensor_device_classes": "",
-                    "aggregates_illuminance_threshold_hysteresis": "",
-                    "aggregates_illuminance_threshold": "",
-                    "aggregates_binary_sensor_device_classes": ""
+                    "aggregates_min_entities": "Minsta antal entiteter med samma enhetsklass som krävs för att skapa aggregat.",
+                    "aggregates_sensor_device_classes": "Enhetsklasser för sensorer som ska aggregeras.",
+                    "aggregates_illuminance_threshold_hysteresis": "Hysteres för sensorn för belysningsstyrka",
+                    "aggregates_illuminance_threshold": "Tröskel för belysningsstyrka i området",
+                    "aggregates_binary_sensor_device_classes": "Enhetsklasser för binära sensorer som ska aggregeras."
                 },
                 "data_description": {
-                    "aggregates_illuminance_threshold_hysteresis": "",
-                    "aggregates_illuminance_threshold": ""
+                    "aggregates_illuminance_threshold_hysteresis": "[Hysteres](https://www.home-assistant.io/integrations/threshold/#hysteresis) anger hur känslig sensorn är för värdeändringar. Värdet noll växlar sensorns tillstånd varje gång belysningsstyrkan passerar tröskeln ovan. Positiva värden gör att tillståndet bara ändras när tröskeln överskrids med en viss andel av den inställda tröskeln. Ett högre värde kan vara användbart om du använder sensorn som områdets egen ljussensor.",
+                    "aggregates_illuminance_threshold": "Magic Areas skapar en binär `light`-sensor som följer när områdets aggregerade belysningsstyrka passerar tröskeln. Enhetsklassen `illuminance` måste vara vald för aggregering. Ange 0 för att inaktivera."
                 },
-                "title": "",
-                "description": ""
+                "title": "Funktion: Aggregering av sensorer",
+                "description": "Om du har flera `sensors` (eller `binary sensors`) av samma typ kan Magic Areas samla dem i en enda entitet. Då kan du få medelvärden (eller summor) för sensorer eller kombinerade tillstånd för binära sensorer. Även med bara en sensor av varje typ kan du använda aggregatet i automatiseringar och lägga till fler senare utan att skriva om dem."
             },
             "feature_conf_wasp_in_a_box": {
                 "data": {
-                    "delay": "",
-                    "wasp_device_classes": ""
+                    "delay": "Fördröjning",
+                    "wasp_device_classes": "Enhetsklasser för getingsensorer",
+                    "wasp_timeout": "Tidsgräns för geting"
                 },
-                "description": "",
+                "description": "Om vi ser en geting finns det en geting i lådan. Om vi stänger lådan medan getingen är där stannar den i lådan. Om lådan förblir stängd och getingen slutar röra sig antar vi att den fortfarande är där. Om lådan öppnas och getingen inte rör sig antar vi att den har flytt (lådan är tom). Funktionen övervakar dina `door`-aggregat som lådan och dina `motion`-aggregat (standard) som getingen. En ny `binary_sensor` skapas och spåras automatiskt för närvaro.",
                 "data_description": {
-                    "delay": "",
-                    "wasp_device_classes": ""
+                    "delay": "Tid att vänta innan getingar kontrolleras efter att lådan ändrat tillstånd. Ange 0 för att inaktivera.",
+                    "wasp_device_classes": "Välj från listan om du vill att andra aggregat ska räknas som getingar.",
+                    "wasp_timeout": "Om värdet är större än 0 ”glöms” getingen efter att ha varit inaktiv så här länge."
                 },
-                "title": ""
+                "title": "Wasp in a Box"
             },
             "feature_conf_area_aware_media_player": {
-                "title": "",
+                "title": "Funktion: Områdesmedveten mediespelare",
                 "data_description": {
-                    "notification_states": ""
+                    "notification_states": "Aviseringar spelas bara upp när området har detta tillstånd. Med `extended` undviker du aviseringar i rum som du bara passerar och utan `sleep` undviker du aviseringar under sömnläget."
                 },
                 "data": {
-                    "notification_devices": "",
-                    "notification_states": ""
+                    "notification_devices": "Mediespelarenheter som används för utsändning",
+                    "notification_states": "Spela upp aviseringar endast vid dessa tillstånd"
                 },
-                "description": ""
+                "description": "Skapar en mediespelarenhet som vidarebefordrar uppspelningsanrop endast till andra mediespelare i upptagna områden. Det är användbart för TTS-aviseringar som bara ska höras där någon befinner sig. Funktionen har inställningar per område men skapas bara om du har ett metaområde av typen `Global`."
             },
             "feature_conf_presence_hold": {
-                "title": "",
-                "description": "",
+                "title": "Kvarhållen närvaro",
+                "description": "Skapar en brytare som håller området upptaget medan den är på. Du kan ställa in en tidsgräns så att brytaren stängs av automatiskt efter en viss tid om du ofta glömmer den på.",
                 "data": {
-                    "presence_hold_timeout": ""
+                    "presence_hold_timeout": "Tid innan brytaren automatiskt sätts till `off`. (0 = tidsgränsen är avstängd)."
                 }
             },
             "feature_conf_climate_control": {
-                "title": "",
-                "description": "",
+                "title": "Funktion: Klimatstyrning > Val av entitet",
+                "description": "Välj den klimatentitet du vill styra via områdestillstånden.",
                 "data_description": {
-                    "entity_id": ""
+                    "entity_id": "Klimatentitet som ska styras."
                 },
                 "data": {
-                    "entity_id": ""
+                    "entity_id": "Klimatentitet"
                 }
             },
             "feature_conf_fan_groups": {
                 "data_description": {
-                    "setpoint": "",
-                    "required_state": "",
-                    "tracked_device_class": ""
+                    "setpoint": "Värde som den spårade aggregerade sensorn måste nå eller överskrida för att fläktgruppen ska slås på.",
+                    "required_state": "Tillstånd som området måste ha för att fläktgruppen ska kunna slås på.",
+                    "tracked_device_class": "Välj vilken aggregerad enhetsklass som ska spåras för värdeändringar."
                 },
                 "data": {
-                    "setpoint": "",
-                    "tracked_device_class": "",
-                    "required_state": ""
+                    "setpoint": "Gränsvärde.",
+                    "tracked_device_class": "Enhetsklass som spåras.",
+                    "required_state": "Tillstånd som krävs."
                 },
-                "title": "",
-                "description": ""
+                "title": "Funktion: Fläktgrupper",
+                "description": "Gruppera och styr alla fläktentiteter i ett område. Fläktarna kan styras automatiskt utifrån områdets tillstånd och om det aggregerade sensorvärdet passerar ett gränsvärde. Fläktstyrning kräver att aggregeringsfunktionen är aktiverad och att motsvarande enhetsklasser är valda."
             }
         },
         "error": {
-            "option_error": "",
-            "no_entity_selected": "",
-            "invalid_entity": "",
-            "climate_no_preset_support": "",
-            "malformed_input": ""
+            "option_error": "Ogiltigt alternativ",
+            "no_entity_selected": "Ingen entitet valdes",
+            "invalid_entity": "Ogiltig entitet vald",
+            "climate_no_preset_support": "Klimatentiteten stöder inte förinställda lägen",
+            "malformed_input": "Fältet är ogiltigt eller obligatoriskt"
         }
     },
     "entity": {
         "cover": {
             "cover_group_curtain": {
-                "name": ""
+                "name": "Gardiner"
             },
             "cover_group_shade": {
-                "name": ""
+                "name": "Rullgardiner"
             },
             "cover_group_damper": {
-                "name": ""
+                "name": "Spjäll"
             },
             "cover_group_gate": {
-                "name": ""
+                "name": "Grindar"
             },
             "cover_group_window": {
-                "name": ""
+                "name": "Fönster"
             },
             "cover_group_shutter": {
-                "name": ""
+                "name": "Jalusier"
             },
             "cover_group": {
-                "name": ""
+                "name": "Öppningsbara enheter"
             },
             "cover_group_garage": {
-                "name": ""
+                "name": "Garagedörrar"
             },
             "cover_group_door": {
-                "name": ""
+                "name": "Dörrar"
             },
             "cover_group_awning": {
-                "name": ""
+                "name": "Markiser"
             },
             "cover_group_blind": {
-                "name": ""
+                "name": "Persienner"
             }
         },
         "binary_sensor": {
             "area_state": {
-                "name": "",
+                "name": "Områdestillstånd",
                 "state_attributes": {
                     "areas": {
-                        "name": ""
+                        "name": "Områden"
                     },
                     "states": {
                         "state": {
-                            "bright": "",
-                            "dark": "",
-                            "extended": "",
-                            "clear": "",
-                            "sleep": "",
-                            "occupied": ""
+                            "bright": "Ljust",
+                            "dark": "Mörkt",
+                            "extended": "Förlängt",
+                            "clear": "Tomt",
+                            "sleep": "Sömn",
+                            "occupied": "Upptaget"
                         },
-                        "name": ""
+                        "name": "Tillstånd"
                     },
                     "clear_timeout": {
-                        "name": ""
+                        "name": "Tidsgräns för att markera området som tomt"
                     },
                     "type": {
                         "state": {
-                            "exterior": "",
-                            "interior": ""
+                            "exterior": "Utomhus",
+                            "interior": "Inomhus"
                         },
-                        "name": ""
+                        "name": "Typ"
                     },
                     "last_active_sensors": {
-                        "name": ""
+                        "name": "Senast aktiva sensorer"
                     },
                     "presence_sensors": {
-                        "name": ""
+                        "name": "Närvarosensorer"
                     },
                     "active_sensors": {
-                        "name": ""
+                        "name": "Aktiva sensorer"
                     }
                 },
                 "state": {
-                    "on": "",
-                    "off": ""
+                    "on": "Upptaget",
+                    "off": "Tomt"
                 }
             },
             "threshold_light": {
-                "name": ""
+                "name": "Ljus (beräknat)"
             },
             "health_problem": {
                 "state": {
-                    "off": "",
-                    "on": ""
+                    "off": "Frisk",
+                    "on": "Inte frisk"
                 },
-                "name": ""
+                "name": "Områdets hälsa"
             },
             "ble_tracker_monitor": {
-                "name": ""
+                "name": "Närvaro via BLE Tracker"
             },
             "wasp_in_a_box": {
                 "state": {
-                    "on": "",
-                    "off": ""
+                    "on": "Geting i lådan",
+                    "off": "Ingen geting i lådan"
                 },
                 "state_attributes": {
                     "wasp": {
                         "state": {
-                            "off": "",
-                            "on": ""
+                            "off": "Inte sedd",
+                            "on": "Sedd"
                         },
-                        "name": ""
+                        "name": "Geting"
                     },
                     "box": {
                         "state": {
-                            "on": "",
-                            "off": ""
+                            "on": "Öppen",
+                            "off": "Stängd"
                         },
-                        "name": ""
+                        "name": "Låda"
                     }
                 },
-                "name": ""
+                "name": "Wasp in a Box"
             }
         },
         "light": {
             "task_lights": {
-                "name": ""
+                "name": "Arbetsbelysning"
             },
             "all_lights": {
-                "name": ""
+                "name": "Alla lampor"
             },
             "sleep_lights": {
-                "name": ""
+                "name": "Sovbelysning"
             },
             "accent_lights": {
-                "name": ""
+                "name": "Accentbelysning"
             },
             "overhead_lights": {
-                "name": ""
+                "name": "Takbelysning"
             }
         },
         "switch": {
             "presence_hold": {
-                "name": ""
+                "name": "Kvarhållen närvaro"
             },
             "light_control": {
-                "name": ""
+                "name": "Belysningsstyrning"
             },
             "media_player_control": {
-                "name": ""
+                "name": "Mediespelarstyrning"
             },
             "fan_control": {
-                "name": ""
+                "name": "Fläktstyrning"
             },
             "climate_control": {
-                "name": ""
+                "name": "Klimatstyrning"
             }
         },
         "media_player": {
             "media_player_group": {
-                "name": ""
+                "name": "Mediespelare"
             },
             "area_aware_media_player": {
-                "name": ""
+                "name": "Områdesmedveten mediespelare"
             }
         },
         "fan": {
             "fan_group": {
-                "name": ""
+                "name": "Fläktar"
             }
         }
     },
-    "title": "",
+    "title": "Magic Areas",
     "selector": {
         "control_on": {
             "options": {
-                "occupancy": "",
-                "state": ""
+                "occupancy": "När området går från tomt till upptaget",
+                "state": "När sekundärt tillstånd ändras"
             }
         },
         "area_states": {
             "options": {
-                "extended": "",
-                "clear": "",
-                "sleep": "",
-                "occupied": ""
+                "extended": "Förlängt",
+                "clear": "Tomt",
+                "sleep": "Sömn",
+                "occupied": "Upptaget"
             }
         },
         "calculation_mode": {
             "options": {
-                "majority": "",
-                "any": "",
-                "all": ""
+                "majority": "Majoritet",
+                "any": "Något",
+                "all": "Alla"
             }
         },
         "area_type": {
             "options": {
-                "exterior": "",
-                "interior": ""
+                "exterior": "Utomhus",
+                "interior": "Inomhus"
             }
         }
     },
@@ -431,27 +433,27 @@
         "step": {
             "user": {
                 "data": {
-                    "name": ""
+                    "name": "Område"
                 },
-                "description": "",
-                "title": ""
+                "description": "Välj området du vill göra magiskt!",
+                "title": "Skapa ett magiskt område"
             }
         },
         "abort": {
-            "already_configured": "",
-            "invalid_area": "",
-            "no_more_areas": ""
+            "already_configured": "Den här enheten är redan konfigurerad",
+            "invalid_area": "Det valda området finns inte",
+            "no_more_areas": "Alla dina områden är redan magiska!"
         }
     },
     "device": {
         "exterior": {
-            "name": ""
+            "name": "Utomhus"
         },
         "interior": {
-            "name": ""
+            "name": "Inomhus"
         },
         "global": {
-            "name": ""
+            "name": "Globalt"
         }
     }
 }
