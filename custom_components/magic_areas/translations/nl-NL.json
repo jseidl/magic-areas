@@ -3,7 +3,7 @@
     "config": {
         "step": {
             "user": {
-                "title": "Creëer een magisch gebied",
+                "title": "Creëer een magische ruimte",
                 "description": "Kies het gebied waar je het magisch van wilt maken!",
                 "data": {
                     "name": "Gebied"
@@ -13,7 +13,7 @@
         "abort": {
             "already_configured": "Dit apparaat is al geconfigureerd",
             "invalid_area": "Het geselecteerde gebied bestaat niet",
-            "no_more_areas": "Al je gebieden zijn al magisch!"
+            "no_more_areas": "Al je ruimtes zijn al magisch!"
         }
     },
     "options": {
@@ -204,18 +204,18 @@
             "feature_conf_climate_control_select_presets": {
                 "title": "",
                 "data": {
-                    "preset_occupied": "",
-                    "preset_extended": "",
-                    "preset_clear": "",
-                    "preset_sleep": ""
+                    "preset_occupied": "Aanwezig",
+                    "preset_extended": "Langdurig aanwezig",
+                    "preset_clear": "Afwezig",
+                    "preset_sleep": "Slapen"
                 },
                 "data_description": {
-                    "preset_occupied": "",
-                    "preset_sleep": "",
-                    "preset_clear": "",
+                    "preset_occupied": "Preset die wordt aangepast bij de status `aanwezig`.",
+                    "preset_sleep": "Preset die wordt aangepast bij de status `slapen`.",
+                    "preset_clear": "Preset die wordt aangepast bij de status `afwezig`.",
                     "preset_extended": ""
                 },
-                "description": ""
+                "description": "Stuur een klimaatentiteit aan door presets te koppelen aan de status van een ruimte. De status `extended` heeft voorrang op `occupied`, en de status `sleep` heeft voorrang op `extended` en `occupied`. Koppel een lege preset aan een status om het wijzigen van presets voor die status uit te schakelen."
             },
             "feature_conf_wasp_in_a_box": {
                 "data": {
@@ -231,12 +231,12 @@
             },
             "feature_conf_climate_control": {
                 "title": "",
-                "description": "",
+                "description": "Selecteer de klimaatentiteit die je via de ruimte statussen wilt laten aansturen.",
                 "data_description": {
-                    "entity_id": ""
+                    "entity_id": "Aan te sturen klimaatentiteit"
                 },
                 "data": {
-                    "entity_id": ""
+                    "entity_id": "Klimaatentiteit"
                 }
             },
             "feature_conf_fan_groups": {
